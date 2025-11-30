@@ -1,0 +1,78 @@
+package com.Jonas.springbootbackend.controller;
+
+import com.Jonas.springbootbackend.exception.ResourceNotFoundException;
+import com.Jonas.springbootbackend.model.SignalInfo;
+import com.Jonas.springbootbackend.repository.EmployeeRepository;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@CrossOrigin(origins = "http://localhost:3000")
+@RestController
+@RequestMapping("/api")
+public class EmployeeController {
+
+    @Autowired
+    private EmployeeRepository employeeRepository;
+
+    // get all employees
+    @GetMapping("/employees")
+    public List<SignalInfo> getAllSignals() {
+    	List<SignalInfo> list =  employeeRepository.findAll();
+    	return  list;//employeeRepository.findAll();
+    }
+
+    //create employee rest api
+    @PostMapping("/employees")
+    public SignalInfo createEmployee(@RequestBody SignalInfo employee) {
+        return employeeRepository.save(employee);
+    }
+
+    // get employee by id rest api
+    @GetMapping("/employees/{id}")
+    public ResponseEntity<SignalInfo> getEmployeeById(@PathVariable Long id) {
+    	SignalInfo signal = employeeRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Employee not exist with id :" + id));
+        return ResponseEntity.ok(signal);
+    }
+
+    // upodate employee rest api
+    @PutMapping("/employees/{id}")
+    public ResponseEntity<SignalInfo> updateEmployee(@PathVariable Long id, @RequestBody SignalInfo employeeDetails) {
+
+    	SignalInfo signal = employeeRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Employee not exist with id :" + id));
+
+    	signal.setSignalName(employeeDetails.getSignalName());
+    	signal.setBitLength(employeeDetails.getBitLength());
+    	signal.setByteOrder(employeeDetails.getByteOrder());
+
+    	SignalInfo updateEmployee = employeeRepository.save(signal);
+        return ResponseEntity.ok(updateEmployee);
+    }
+
+    //delete employee REST API
+    @DeleteMapping("/employees/{id}")
+    public ResponseEntity<HttpStatus> deleteEmployee(@PathVariable long id) {
+
+    	SignalInfo employee = employeeRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Employee not exist with id: " + id));
+
+        employeeRepository.delete(employee);
+
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+
+    }
+
+}
