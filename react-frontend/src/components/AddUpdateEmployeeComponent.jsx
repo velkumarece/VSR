@@ -45,12 +45,19 @@ const AddUpdateEmployeeComponent = () => {
     const [rxBB, setRxBB] = useState('')
     const [rxLF, setRxLF] = useState('')
     const [interfaceType, setInterfaceType] = useState('')
+    const [rootComposition, setRootComposition] = useState('')
+    const [txSWC, setTxSWC] = useState('')
+    const [rxSWC, setRxSWC] = useState('')
+    const [alineTime, setAlineTime] = useState('')
+    const [e2eTransformer, setE2eTransformer] = useState('')
+    const [invalidationPolicy, setInvalidationPolicy] = useState('')
     const history = useNavigate();
     const { id } = useParams();
     const signal = { signalName, bitLength }
     const [ise2eChecked, sete2eIsChecked] = useState(false);
     const [isSecOcChecked, setSecOcIsChecked] = useState(false);
-    const [employees, setEmployees] = useState([])
+    const [employees, setEmployees] = useState([]
+    )
     const saveOrUpdateEmployee = (e) => {
         e.preventDefault();
         if (id) {
@@ -304,76 +311,112 @@ const AddUpdateEmployeeComponent = () => {
                 <div className="spec-section logical-spec">
                     <div className="section-heading">Logical Specification</div>
 
-                    <Form.Group as={Row} className="mb-3 pt-4" controlId="logicalRow6">
-                        <Form.Label column sm={1} className="spec-label">
-                            Tx LF Domain
-                        </Form.Label>
-                        <Col sm={3}>
-                            <Form.Control className="spec-input" type="text" placeholder="Tx LF Domain" name="txLDM"  value={txLDM} onChange={(e) => setTxLdm(e.target.value)}/>
+                    {/* Row 1: Tx LF Domain, Rx LF Domain */}
+                    <Form.Group as={Row} className="mb-3 pt-3" controlId="logicalRow1">
+                        <Form.Label column sm={2} className="spec-label">Tx LF Domain</Form.Label>
+                        <Col sm={4}>
+                            <Form.Control className="spec-input" type="text" placeholder="Tx LF Domain" name="txLDM" value={txLDM} onChange={(e) => setTxLdm(e.target.value)} />
+                        </Col>
+
+                        <Form.Label column sm={2} className="spec-label">Rx LF Domain</Form.Label>
+                        <Col sm={4}>
+                            <Form.Control className="spec-input" type="text" placeholder="Rx LF Domain" name="rxLDM" value={rxLDM} onChange={(e) => setRxLdm(e.target.value)} />
                         </Col>
                     </Form.Group>
 
-                    <Form.Group as={Row} className="mb-3 pt-4" controlId="logicalRow7">
-                        <Form.Label column sm={1} className="spec-label">
-                            Tx Building Block
-                        </Form.Label>
-                        <Col sm={2}>
-                            <Form.Control className="spec-input" type="text" placeholder="Tx Building Block" name="txBB" value={txBB}  onChange={(e) => setTxBB(e.target.value)}/>
+                    {/* Row 2: Tx Building Block, Tx Logical Function */}
+                    <Form.Group as={Row} className="mb-3 pt-2" controlId="logicalRow2">
+                        <Form.Label column sm={2} className="spec-label">Tx Building Block</Form.Label>
+                        <Col sm={4}>
+                            <Form.Control className="spec-input" type="text" placeholder="Tx Building Block" name="txBB" value={txBB} onChange={(e) => setTxBB(e.target.value)} />
                         </Col>
 
-                        <Form.Label column sm={1} className="spec-label">
-                            Tx Logical Function
-                        </Form.Label>
-                        <Col sm={3}>
-                            <Form.Control className="spec-input" type="text" placeholder="Tx Logical Function" name="txLF" value={txLF} onChange={(e) => setTxLF(e.target.value)}/>
-                        </Col>
-
-
-                        <Form.Label column sm={1} className="spec-label">
-                            Rx LF Domain
-                        </Form.Label>
-                        <Col sm={3}>
-                            <Form.Control className="spec-input" type="text" placeholder="Rx LF Domain" name="rxLDM" value={rxLDM} onChange={(e) => setRxLdm(e.target.value)}/>
+                        <Form.Label column sm={2} className="spec-label">Tx Logical Function</Form.Label>
+                        <Col sm={4}>
+                            <Form.Control className="spec-input" type="text" placeholder="Tx Logical Function" name="txLF" value={txLF} onChange={(e) => setTxLF(e.target.value)} />
                         </Col>
                     </Form.Group>
 
-                    <Form.Group as={Row} className="mb-3 pt-4" controlId="logicalRow8">
-                        <Form.Label column sm={1} className="spec-label">
-                            Rx Building Block
-                        </Form.Label>
-                        <Col sm={2}>
+                    {/* Row 3: Rx Building Block, Rx Logical Function */}
+                    <Form.Group as={Row} className="mb-3 pt-2" controlId="logicalRow3">
+                        <Form.Label column sm={2} className="spec-label">Rx Building Block</Form.Label>
+                        <Col sm={4}>
                             <Form.Control className="spec-input" type="text" placeholder="Rx Building Block" name="rxBB" value={rxBB} onChange={(e) => setRxBB(e.target.value)} />
                         </Col>
 
-                        <Form.Label column sm={1} className="spec-label">
-                            Rx Logical Function
-                        </Form.Label>
-                        <Col sm={3}>
-                            <Form.Control className="spec-input" type="text" placeholder="Rx Logical Function" name="rxLF"  value={rxLF} onChange={(e) => setRxLF(e.target.value)}/>
+                        <Form.Label column sm={2} className="spec-label">Rx Logical Function</Form.Label>
+                        <Col sm={4}>
+                            <Form.Control className="spec-input" type="text" placeholder="Rx Logical Function" name="rxLF" value={rxLF} onChange={(e) => setRxLF(e.target.value)} />
                         </Col>
-                        <Form.Label column sm={1} className="spec-label">
-                            Interface Type
-                        </Form.Label>
+                    </Form.Group>
+
+                    {/* Row 4: Interface Type, Tx ECU, Rx ECU */}
+                    <Form.Group as={Row} className="mb-3 pt-2" controlId="logicalRow4">
+                        <Form.Label column sm={2} className="spec-label">Interface Type</Form.Label>
                         <Col sm={2}>
-                            <Form.Control className="spec-input" type="text" placeholder="Interface Type" name="interfaceType" value={interfaceType} onChange={(e) => setInterfaceType(e.target.value)}/>
+                            <Form.Control className="spec-input" type="text" placeholder="Interface Type" name="interfaceType" value={interfaceType} onChange={(e) => setInterfaceType(e.target.value)} />
+                        </Col>
+
+                        <Form.Label column sm={1} className="spec-label">Tx ECU</Form.Label>
+                        <Col sm={2}>
+                            <Form.Control className="spec-input" type="text" placeholder="Tx ECU" name="txEcu" value={txEcu} onChange={(e) => settxEcu(e.target.value)} />
+                        </Col>
+
+                        <Form.Label column sm={1} className="spec-label">Rx ECU</Form.Label>
+                        <Col sm={2}>
+                            <Form.Control className="spec-input" type="text" placeholder="Rx ECU" name="rxEcu" value={rxEcu} onChange={(e) => setrxEcu(e.target.value)} />
                         </Col>
                     </Form.Group>
 
-                    <Form.Group as={Row} className="mb-3 pt-4" controlId="logicalRow9">
-                        <Form.Label column sm={2} className="spec-label">Tx ECU</Form.Label>
-                        <Col sm={4}>
-                            <Form.Control className="spec-input" type="text" placeholder="Tx ECU" name="txEcu" value={txEcu} onChange={(e) => settxEcu(e.target.value)}/>
-                        </Col>
-
-                        <Form.Label column sm={2} className="spec-label">Rx ECU</Form.Label>
-                        <Col sm={4}>
-                            <Form.Control className="spec-input" type="text" placeholder="Rx ECU" name="rxEcu" value={rxEcu} onChange={(e) => setrxEcu(e.target.value)}/>
-                        </Col>
-                    </Form.Group>
-
-                    <Button variant="primary" type="submit">
-                        Submit </Button>
                 </div>
+
+                <div className="spec-section software-spec">
+                    <div className="section-heading">Software Specification</div>
+
+                    {/* Row 1: Root Composition, TxSWC */}
+                    <Form.Group as={Row} className="mb-3 pt-3" controlId="softwareRow1">
+                        <Form.Label column sm={2} className="spec-label">Root Composition</Form.Label>
+                        <Col sm={4}>
+                            <Form.Control className="spec-input" type="text" placeholder="Root Composition" name="rootComposition" value={rootComposition} onChange={(e) => setRootComposition(e.target.value)} />
+                        </Col>
+
+                        <Form.Label column sm={2} className="spec-label">TxSWC</Form.Label>
+                        <Col sm={4}>
+                            <Form.Control className="spec-input" type="text" placeholder="TxSWC" name="txSWC" value={txSWC} onChange={(e) => setTxSWC(e.target.value)} />
+                        </Col>
+                    </Form.Group>
+
+                    {/* Row 2: RxSWC, Aline Time */}
+                    <Form.Group as={Row} className="mb-3 pt-2" controlId="softwareRow2">
+                        <Form.Label column sm={2} className="spec-label">RxSWC</Form.Label>
+                        <Col sm={4}>
+                            <Form.Control className="spec-input" type="text" placeholder="RxSWC" name="rxSWC" value={rxSWC} onChange={(e) => setRxSWC(e.target.value)} />
+                        </Col>
+
+                        <Form.Label column sm={2} className="spec-label">Aline Time</Form.Label>
+                        <Col sm={4}>
+                            <Form.Control className="spec-input" type="number" placeholder="Aline Time" name="alineTime" value={alineTime} onChange={(e) => setAlineTime(e.target.value)} />
+                        </Col>
+                    </Form.Group>
+
+                    {/* Row 3: E2E Transformer, Invalidation Policy */}
+                    <Form.Group as={Row} className="mb-3 pt-2" controlId="softwareRow3">
+                        <Form.Label column sm={2} className="spec-label">E2E Transformer</Form.Label>
+                        <Col sm={4}>
+                            <Form.Control className="spec-input" type="text" placeholder="E2E Transformer" name="e2eTransformer" value={e2eTransformer} onChange={(e) => setE2eTransformer(e.target.value)} />
+                        </Col>
+
+                        <Form.Label column sm={2} className="spec-label">Invalidation Policy</Form.Label>
+                        <Col sm={4}>
+                            <Form.Control className="spec-input" type="text" placeholder="Invalidation Policy" name="invalidationPolicy" value={invalidationPolicy} onChange={(e) => setInvalidationPolicy(e.target.value)} />
+                        </Col>
+                    </Form.Group>
+
+                </div>
+
+                <Button variant="primary" type="submit" className="mt-4 mb-5">
+                    Submit
+                </Button>
             </Form>
         </Container>
     )

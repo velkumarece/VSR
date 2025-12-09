@@ -49,34 +49,86 @@
 
 /* Form specification styling */
 .spec-section {
-  border: 1px solid #e6e6e6;
-  padding: 12px 16px;
-  margin-bottom: 16px;
-  border-radius: 6px;
+  border: 2px solid #e6e6e6;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  border-radius: 8px;
   background: #fafafa;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
+
+/* COM Specification - Green accent */
+.com-spec {
+  border-left: 5px solid #28a745;
+  background: linear-gradient(to right, #f0f9f5 0%, #fafafa 10%);
+}
+
+.com-spec .section-heading {
+  color: #1e7e34;
+  border-bottom: 2px solid #28a745;
+  padding-bottom: 8px;
+}
+
+/* Logical Specification - Blue accent */
+.logical-spec {
+  border-left: 5px solid #007bff;
+  background: linear-gradient(to right, #f0f7ff 0%, #fafafa 10%);
+}
+
+.logical-spec .section-heading {
+  color: #0056b3;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 8px;
+}
+
+/* Software Specification - Purple accent */
+.software-spec {
+  border-left: 5px solid #6f42c1;
+  background: linear-gradient(to right, #f8f5ff 0%, #fafafa 10%);
+}
+
+.software-spec .section-heading {
+  color: #4a1f8a;
+  border-bottom: 2px solid #6f42c1;
+  padding-bottom: 8px;
+}
+
 .spec-section .section-heading {
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   font-weight: 700;
-  margin-bottom: 10px;
-  color: #222;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
+
 .spec-label {
   font-weight: 600;
   font-size: 0.95rem;
   color: #333;
 }
+
 .spec-input {
   font-size: 0.95rem;
   padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
 }
+
+.spec-input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
 .checkbox-large .form-check-input {
   width: 1.35rem;
   height: 1.35rem;
   margin-top: 0.15rem;
+  cursor: pointer;
 }
+
 .checkbox-large .form-check-label {
   font-weight: 600;
+  cursor: pointer;
 }
 
 /* 3D-style text inputs */
